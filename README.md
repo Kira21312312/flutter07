@@ -1,17 +1,46 @@
-# photo_of_the_day_toranik
+# Фото дня
 
-A new Flutter project.
+Приложение на Flutter которое загружает и показывает случайные фотографии собак или пейзажей демонстрирует работу с асинхронностью Future и http-запросами
 
-## Getting Started
+## Автор
+Имя: Торяник Кирилл
+Группа: ИСП-243
 
-This project is a starting point for a Flutter application.
+## Стек и версии
+- Flutter: 3.50.1 
+- Dart: 3.14.0
+- Платформа: Web (Chrome)
+- Пакет: http ^1.6.0
 
-A few resources to get you started if this is your first Flutter project:
+## Скриншот приложения
+![Скриншот](img/step_toranik1.png)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Запуск
+1. `git clone <https://github.com/Kira21312312/flutter07>`
+2. `cd photo_of_the_day`
+3. `flutter pub get`
+4. `flutter run -d chrome`
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Что изучили
+- Как работают `Future` и асинхронные функции в Dart.
+- Использование `async`/`await` для ожидания сетевых запросов.
+- Обработка ошибок в асинхронном коде через `try/catch`.
+- Отправка HTTP-запросов и парсинг JSON с помощью пакета `http`.
+
+
+## Ответы на вопросы
+
+**1. Что такое Future<T>? Чем отличается от обычного возвращаемого значения?**
+Future<T> это объект, который вернёт значение типа T в будущем Обычное значение возвращается сразу а Future  асинхронно результат появится позже, после завершения операции.
+
+**2. Что делает await? Блокирует ли он весь поток выполнения?**
+await приостанавливает выполнение текущей функции до завершения Future Весь поток он не блокирует другие части программы продолжают работать.
+
+**3. Зачем setState() вызывается дважды в _fetchPhoto()?**
+Первый раз чтобы включить индикатор загрузки и сбросить старый результат. Второй раз — чтобы выключить загрузку и показать новую картинку или ошибку
+
+**4. Почему кнопке передаётся _fetchPhoto без скобок, а не _fetchPhoto()?**
+Без скобок передаётся ссылка на функцию она вызовется при нажатии со скобками функция вызвалась бы сразу при построении виджета а не по клику.
+
+**5. Чем Image.network() отличается от Image.asset()?**
+Image.network() загружает картинку из интернета по url Image.asset() берёт картинку из папки
